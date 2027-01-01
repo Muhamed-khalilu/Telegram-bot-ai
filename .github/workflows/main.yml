@@ -1,0 +1,22 @@
+name: Extract Bot Files
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip
+        run: |
+          unzip -o telegram-ai-bot-groq-ready.zip -d extracted/
+          ls -la extracted/telegram-ai-bot-opensource/
+      - name: Commit extracted files
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@local"
+          git add extracted/
+          git commit -m "extract zip" || true
+          git push
