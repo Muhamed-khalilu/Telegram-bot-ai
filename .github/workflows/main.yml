@@ -1,4 +1,7 @@
 name: Extract Bot Files
+permissions:
+  contents: write
+
 on:
   push:
     branches: [main]
@@ -15,8 +18,8 @@ jobs:
           ls -la extracted/telegram-ai-bot-opensource/
       - name: Commit extracted files
         run: |
-          git config user.name "bot"
-          git config user.email "bot@local"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add extracted/
           git commit -m "extract zip" || true
           git push
